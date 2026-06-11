@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>公司团建幸运大转盘</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="lottery-page">
+  <div class="festive-bg" aria-hidden="true">
+    <span class="lantern lantern-left"></span>
+    <span class="lantern lantern-right"></span>
+    <span class="spark spark-1"></span>
+    <span class="spark spark-2"></span>
+    <span class="spark spark-3"></span>
+  </div>
+  <main class="lottery-shell">
+    <header class="hero">
+      <div class="hero-badge">LUCKY WHEEL</div>
+      <h1 id="themeTitle">公司团建幸运大转盘</h1>
+      <p id="themeSubtitle">输入姓名，开启今日好运</p>
+    </header>
+
+    <section class="draw-card glass-panel">
+      <div class="step-bar">
+        <div class="step active" id="step1"><span>1</span> 输入姓名</div>
+        <div class="step-line"></div>
+        <div class="step" id="step2"><span>2</span> 转动转盘</div>
+        <div class="step-line"></div>
+        <div class="step" id="step3"><span>3</span> 揭晓奖品</div>
+      </div>
+
+      <form class="entry-form" id="entryForm">
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4 0-7 2-7 4v1h14v-1c0-2-3-4-7-4Z"/></svg>
+          <input id="nameInput" name="name" maxlength="64" autocomplete="off" placeholder="请输入您的姓名" required>
+        </div>
+        <button id="submitBtn" type="submit">开始抽奖</button>
+      </form>
+
+      <div class="wheel-stage">
+        <div class="wheel-wrap">
+          <div class="wheel-rim"></div>
+          <div class="halo"></div>
+          <div class="pointer"></div>
+          <div class="wheel" id="wheel"></div>
+          <button class="spin-btn" id="spinBtn" type="button" aria-label="开始转动">
+            <span>GO</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status" id="statusText">
+        <span class="status-dot"></span>
+        准备就绪，祝您好运
+      </div>
+    </section>
+
+    <aside class="winner-panel glass-panel">
+      <div class="panel-head">
+        <div class="panel-title">实时中奖榜</div>
+        <div class="panel-sub">最新中奖名单实时更新</div>
+      </div>
+      <div class="winner-list" id="winnerList"></div>
+    </aside>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="win-modal">
+      <div class="win-rays" aria-hidden="true"></div>
+      <div class="win-badge">恭喜中奖</div>
+      <img id="modalImage" alt="">
+      <h2 id="modalTitle">恭喜中奖</h2>
+      <p id="modalPrize"></p>
+      <button id="closeBtn" type="button">继续抽奖</button>
+    </div>
+  </div>
+
+  <script src="/devtools-guard.js"></script>
+  <script src="/lottery.js"></script>
+</body>
+</html>

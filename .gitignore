@@ -1,0 +1,12 @@
+target/
+logs/
+uploads/
+*.tar
+*.jar
+!pom.xml
+.idea/
+*.iml
+.vscode/
+.env
+.DS_Store
+final_review_gate.py

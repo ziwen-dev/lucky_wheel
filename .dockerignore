@@ -1,0 +1,14 @@
+target/
+logs/
+uploads/
+.git/
+.gitignore
+.idea/
+*.iml
+.vscode/
+node_modules/
+*.log
+*.err.log
+agent-transcripts/
+terminals/
+final_review_gate.py

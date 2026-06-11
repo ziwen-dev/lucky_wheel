@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>抽奖后台管理</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="brand">
+        <div class="brand-icon">转</div>
+        <div>
+          <strong>幸运转盘</strong>
+          <small>管理控制台</small>
+        </div>
+      </div>
+      <nav class="admin-nav">
+        <a href="#theme" class="nav-item active">主题设置</a>
+        <a href="#prizes" class="nav-item">奖品管理</a>
+        <a href="#users" class="nav-item">用户管理</a>
+        <a href="#records" class="nav-item">中奖记录</a>
+      </nav>
+      <a class="sidebar-link" href="/">返回抽奖页</a>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1>抽奖后台管理</h1>
+          <p>配置活动主题、奖品与用户指定奖项</p>
+        </div>
+      </header>
+
+      <div class="admin-grid">
+        <section class="admin-card" id="theme">
+          <div class="card-head">
+            <div class="card-icon theme">主</div>
+            <div>
+              <h2>抽奖主题设置</h2>
+              <p>自定义前台页面标题、配色与背景</p>
+            </div>
+          </div>
+          <form class="admin-form" id="themeForm">
+            <label class="field"><span>页面标题</span><input id="themeTitle" placeholder="公司团建幸运大转盘"></label>
+            <label class="field"><span>副标题</span><input id="themeSubtitle" placeholder="输入姓名，开启今日好运"></label>
+            <label class="field"><span>按钮文案</span><input id="themeStartButtonText" placeholder="开始抽奖"></label>
+            <label class="field color-field"><span>主色调</span><input id="themePrimaryColor" type="color" value="#c91422"></label>
+            <label class="field color-field"><span>强调色</span><input id="themeAccentColor" type="color" value="#ffd45c"></label>
+            <label class="field full"><span>背景图地址</span><input id="themeBackgroundImageUrl" placeholder="图片 URL 或上传后自动填入"></label>
+            <label class="field full"><span>上传背景图</span><input id="themeBackgroundFile" type="file" accept="image/*"></label>
+            <div class="form-actions full">
+              <button type="submit" class="btn-primary">保存主题</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin-card" id="prizes">
+          <div class="card-head">
+            <div class="card-icon prize">奖</div>
+            <div>
+              <h2>奖品设置</h2>
+              <p>管理转盘奖项、权重与展示图片</p>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <button type="button" class="btn-primary" id="addPrizeBtn">新增奖品</button>
+          </div>
+          <div class="admin-list" id="prizeList"></div>
+        </section>
+
+        <section class="admin-card" id="users">
+          <div class="card-head">
+            <div class="card-icon user">人</div>
+            <div>
+              <h2>用户管理</h2>
+              <p>可预设指定奖项；用户也可自行输入姓名抽奖（未配置则随机，已配置则按配置）</p>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <button type="button" class="btn-primary" id="addUserBtn">新增用户</button>
+          </div>
+          <form class="admin-form import-form" id="importUsersForm">
+            <label class="field full">
+              <span>快捷导入（中文逗号分隔，默认随机抽奖）</span>
+              <textarea id="importUserNames" rows="3" placeholder="张三，李四，王五"></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">批量导入</button>
+            </div>
+          </form>
+          <div class="admin-list" id="participantList"></div>
+        </section>
+
+        <section class="admin-card" id="records">
+          <div class="card-head">
+            <div class="card-icon record">记</div>
+            <div>
+              <h2>中奖记录</h2>
+              <p>查看与清理历史中奖数据</p>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <button id="clearWinners" type="button" class="btn-danger">清理全部记录</button>
+          </div>
+          <div class="admin-list" id="recordList"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="admin-bottom-nav" aria-label="后台导航">
+    <a href="#theme" class="bottom-nav-item active" data-nav="theme">主题</a>
+    <a href="#prizes" class="bottom-nav-item" data-nav="prizes">奖品</a>
+    <a href="#users" class="bottom-nav-item" data-nav="users">用户</a>
+    <a href="#records" class="bottom-nav-item" data-nav="records">记录</a>
+    <a href="/" class="bottom-nav-item lottery">抽奖</a>
+  </nav>
+
+  <div class="admin-modal-overlay" id="prizeModal">
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="prizeModalTitle">
+      <div class="modal-header">
+        <h3 id="prizeModalTitle">新增奖品</h3>
+        <button type="button" class="modal-close" data-close-modal="prizeModal" aria-label="关闭">&times;</button>
+      </div>
+      <form class="admin-form modal-form" id="prizeForm">
+        <input type="hidden" id="prizeId">
+        <label class="field"><span>奖项名称</span><input id="rankName" placeholder="特等奖" required></label>
+        <label class="field"><span>奖品名称</span><input id="prizeName" placeholder="iPhone 16" required></label>
+        <label class="field"><span>权重</span><input id="weight" type="number" min="1" value="1"></label>
+        <label class="field"><span>奖品数量</span><input id="quantity" type="number" min="1" value="1"></label>
+        <label class="field"><span>排序</span><input id="sortOrder" type="number" value="0"></label>
+        <label class="field full"><span>图片地址</span><input id="imageUrl" placeholder="图片 URL"></label>
+        <label class="field full"><span>上传图片</span><input id="imageFile" type="file" accept="image/*"></label>
+        <label class="field checkbox-field full"><input id="enabled" type="checkbox" checked><span>启用该奖品</span></label>
+        <div class="form-actions full">
+          <button type="button" class="btn-ghost" data-close-modal="prizeModal">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-modal-overlay" id="userModal">
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+      <div class="modal-header">
+        <h3 id="userModalTitle">新增用户</h3>
+        <button type="button" class="modal-close" data-close-modal="userModal" aria-label="关闭">&times;</button>
+      </div>
+      <form class="admin-form modal-form" id="participantForm">
+        <input type="hidden" id="participantId">
+        <label class="field full"><span>姓名</span><input id="participantName" placeholder="张三" required></label>
+        <label class="field full"><span>指定奖项</span><select id="assignedPrizeId"></select></label>
+        <div class="form-actions full">
+          <button type="button" class="btn-ghost" data-close-modal="userModal">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/devtools-guard.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
